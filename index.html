@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="ms"><head><meta charset="utf-8">
+<script>addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.pasangE=e;if(window.pasangT)pasangT()});addEventListener('appinstalled',()=>{window.pasangE=null;if(window.pasangT)pasangT()})</script>
 <title>Musim di Kampung</title>
 <meta name="claude:search" content="Game ladang 3D berlatar kampung Malaysia, dalam gaya farming sim klasik. Pemain mencangkul, menanam, menyiram, menuai, menjual hasil, menternak ayam yang menetas, membesar dan bersara serta kambing, memancing sebelas jenis ikan, memasak resepi kampung, menaik taraf rumah dengan peti ais, kolam ikan dan anak kucing peliharaan, memetik buah harian ikut musim, dengan muzik tenang, bunyi alam ayam jantan yang merayau dan burung yang singgah, berkawan dengan orang kampung, menunaikan permintaan harian mereka dan membaiki balai raya. Rumah kayu bertiang, sawah dan sungai. Cozy farming life sim game.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -24,7 +25,7 @@ button.r{background:var(--red);color:#fff}button.t{background:var(--teal);color:
 img.i{width:32px;height:32px;image-rendering:pixelated;flex:none}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body>
+.row:has(#bPasang){flex-wrap:wrap;justify-content:center}</style></head><body>
 <style>
 #g{position:fixed;inset:0;width:100%;height:100%;image-rendering:pixelated;touch-action:none;background:#4f9a45}
 #g3{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;display:none}.tiga #g3{display:block}.tiga img.i{width:40px;height:40px}.tiga img{image-rendering:auto!important}
@@ -87,7 +88,7 @@ img.i{width:32px;height:32px;image-rendering:pixelated;flex:none}
 #tt .row{justify-content:center;flex-wrap:wrap}#tt button{font-size:20px;min-height:54px;padding:10px 26px}
 </style>
 <div id="tt"><div><h1>Musim di Kampung</h1><p>Tanah arwah atuk kini milik awak. Hidupkan ladang, kenali orang kampung dan bina semula balai raya.</p></div>
-<div class="row"><button id="bSam" hidden>Sambung</button><button id="bBaru">Mula baru</button><button id="bPindah" class="t">Pindah save</button></div></div>
+<div class="row"><button id="bSam" hidden>Sambung</button><button id="bBaru">Mula baru</button><button id="bPindah" class="t">Pindah save</button><button id="bPasang" class="t" hidden>Pasang di telefon</button></div></div>
 <div id="ov" hidden><div id="pn" tabindex="-1" role="dialog" aria-modal="true"></div></div>
 <script src="three.min.js"></script>
 <script src="bunyi.js"></script>
@@ -1011,6 +1012,12 @@ const hot=window.claude?.hot;hot?.snapshot?.(()=>main?{s:S}:{});
 const mula=d=>{if(d?.s&&!main){S=d.s;masuk()}};hot?.ready?hot.ready(mula):mula(hot?.data);
 try{if(window.THREE)bina3()}catch(e){console.warn('3D',e);lukis3=lihat3=tapak3=pn3=null;document.body.classList.remove('tiga')}
 requestAnimationFrame(putar);
-(async()=>{try{const [db,u]=await Promise.all([claude.use('db'),claude.use('user')]);if(!db||!u)return;const id=await u.id();if(!id)return;const d=db.doc('data/users/'+id+'/simpanan'),r=await d.get();doc=d;if(r.exists)jumpaSimpanan(JSON.parse(r.data().json))}catch(e){}})();
+(async()=>{try{const [db,u]=await Promise.all([claude.use('db'),claude.use('user')]);if(!db||!u)return;const id=await u.id();if(!id)return;const d=db.doc('data/users/'+id+'/simpanan'),r=await d.get();doc=d;if(r.exists)jumpaSimpanan(JSON.parse(r.data().json))}catch(e){}
+/* ---------- install (GitHub build only) ---------- */
+const iosP=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
+const pasangP=()=>`<h2>Pasang di iPhone</h2><p>1. Tekan butang <b>Kongsi</b> (kotak dengan anak panah ke atas) dalam pelayar.</p><p>2. Pilih <b>Tambah ke Skrin Utama</b> (Add to Home Screen).</p><p>3. Tekan <b>Tambah</b>. Ikon game akan muncul di skrin utama.</p><p>Ladang dalam ikon itu mungkin bermula kosong. Salin dahulu kod save di <b>Beg</b>, tab <b>Save</b>, kemudian tampal di sana.</p><div class="ft">${B('tutup','Faham','r')}</div>`;
+window.pasangT=()=>{$('bPasang').hidden=!(window.pasangE||iosP&&!navigator.standalone)};pasangT();
+$('bPasang').onclick=async()=>{const e=window.pasangE;if(!e){papar(pasangP);return}window.pasangE=null;e.prompt();try{await e.userChoice}catch(x){}pasangT()};
+})();
 }
 </script></body></html>
