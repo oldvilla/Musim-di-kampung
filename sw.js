@@ -1,0 +1,6 @@
+/* keeps the game playable offline; online, the newest file always wins */
+const V='kampung-7a5d0f7a8b',F=["./", "bunyi.js", "ikon-180.png", "ikon-192.png", "ikon-512.png", "index.html", "manifest.webmanifest", "nunito-latin-600-normal.woff2", "nunito-latin-800-normal.woff2", "pixelify-sans-latin-500-normal.woff2", "pixelify-sans-latin-700-normal.woff2", "three.min.js"];
+addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(F.map(f=>new Request(f,{cache:'reload'})))).then(()=>skipWaiting())));
+addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('kampung-')&&x!=V).map(x=>caches.delete(x)))).then(()=>clients.claim())));
+addEventListener('fetch',e=>{const r=e.request;if(r.method!='GET'||new URL(r.url).origin!=location.origin)return;
+ e.respondWith(fetch(r).then(q=>{if(q.ok){const c=q.clone();caches.open(V).then(x=>x.put(r,c))}return q}).catch(()=>caches.match(r,{ignoreSearch:true}).then(m=>m||(r.mode=='navigate'?caches.match('./'):Response.error()))))});
