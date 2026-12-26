@@ -29,6 +29,24 @@ img.i{width:32px;height:32px;image-rendering:pixelated;flex:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .row:has(#bPasang){flex-wrap:wrap;justify-content:center}</style></head><body>
 <style>#buka{position:fixed;inset:0;z-index:99;background:#000;display:grid;place-items:center;transition:opacity .6s}#buka img{width:min(100vw,1100px);max-height:100vh;object-fit:contain}#buka.siap{opacity:0;pointer-events:none}</style>
+<script>
+/* phones play sideways: lock the screen where the browser allows it, otherwise turn the page itself */
+(()=>{const W=window,D=document,E=D.documentElement,B=D.body,kasar=matchMedia('(pointer:coarse)').matches;if(!kasar)return;
+const ambil=(o,k)=>Object.getOwnPropertyDescriptor(o,k)?.get,iw=ambil(W,'innerWidth'),ih=ambil(W,'innerHeight'),cX=ambil(MouseEvent.prototype,'clientX'),cY=ambil(MouseEvent.prototype,'clientY');if(!iw||!ih||!cX||!cY)return;
+const w=()=>iw.call(W),h=()=>ih.call(W);let p=0;
+const def=(o,k,g)=>Object.defineProperty(o,k,{configurable:true,enumerable:true,get:g});
+/* a page turned a quarter: its width runs down the screen */
+def(W,'innerWidth',()=>p?h():w());def(W,'innerHeight',()=>p?w():h());
+def(MouseEvent.prototype,'clientX',function(){return p?cY.call(this):cX.call(this)});def(MouseEvent.prototype,'clientY',function(){return p?w()-cX.call(this):cY.call(this)});
+const tukarG=t=>t.replace(/(@media[^{]*?\((?:max|min)-)(width|height)/g,(_,a,b)=>a+(b=='width'?'height':'width')).replace(/([\d.])v([wh])\b/g,(_,a,b)=>a+(b=='w'?'vh':'vw'));
+const gaya=()=>{for(const s of D.querySelectorAll('style')){s.asal??=s.textContent;const t=p?tukarG(s.asal):s.asal;if(s.textContent!=t)s.textContent=t}};
+const susun=()=>{const a=D.activeElement;if(!(a&&/^(INPUT|TEXTAREA)$/.test(a.tagName)&&!a.readOnly))p=h()>w()?1:0;
+ B.style.cssText=p?`position:fixed;left:0;top:0;width:${h()}px;height:${w()}px;transform-origin:0 0;transform:translateX(${w()}px) rotate(90deg)`:'';gaya()};
+W.susunSkrin=susun;susun();addEventListener('resize',susun);addEventListener('focusout',()=>setTimeout(()=>dispatchEvent(new Event('resize')),350));
+const kunci=()=>{try{return screen.orientation.lock('landscape').catch(()=>{})}catch(e){}};
+kunci();
+addEventListener('click',e=>{if(!e.target.closest?.('#bSam,#bBaru'))return;const f=E.requestFullscreen;if(D.fullscreenElement||!f||matchMedia('(display-mode:fullscreen)').matches||matchMedia('(display-mode:standalone)').matches)return kunci();try{f.call(E,{navigationUI:'hide'}).then(kunci,()=>{})}catch(x){}},true)})();
+</script>
 <div id="buka"><img src="logo.webp" width="1400" height="788" alt="Oldvilla Studios Presents"></div>
 <script>
 /* studio logo while the game loads: stays 2 seconds once it can be seen, a tap skips it, and a language change does not show it again */
@@ -104,7 +122,7 @@ let t=0;const tutup=()=>{if(t)return;t=1;b.classList.add('siap');setTimeout(()=>
 #tt h1{font:700 clamp(40px,9vw,76px)/.95 'Pixelify Sans',ui-monospace,monospace;color:#fff;margin:0 0 12px;text-shadow:0 5px 0 #0a3336}
 #tt p{color:#fff;margin:0 auto;max-width:34em;font-size:17px;text-shadow:0 1px 3px #0a3336}
 #tt .row{justify-content:center;flex-wrap:wrap}#tt button{font-size:20px;min-height:54px;padding:10px 26px}
-</style>
+</style><script>window.susunSkrin&&susunSkrin()</script>
 <div id="tt"><div><h1>Musim di Kampung</h1><p>Tanah arwah atuk kini milik awak. Hidupkan ladang, kenali orang kampung dan bina semula balai raya.</p></div>
 <div class="row"><button id="bSam" hidden>Sambung</button><button id="bBaru">Mula baru</button><button id="bPindah" class="t">Pindah save</button><button id="bBahasa" class="t" lang="en">English</button><button id="bPasang" class="t" hidden>Pasang di telefon</button></div></div>
 <div id="ov" hidden><div id="pn" tabindex="-1" role="dialog" aria-modal="true"></div></div>
