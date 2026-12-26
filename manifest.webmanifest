@@ -12,8 +12,8 @@
   "standalone"
  ],
  "orientation": "any",
- "background_color": "#0a3336",
- "theme_color": "#0a3336",
+ "background_color": "#000000",
+ "theme_color": "#000000",
  "categories": [
   "games"
  ],
@@ -31,13 +31,19 @@
    "purpose": "maskable"
   },
   {
-   "src": "ikon-512.png",
+   "src": "pembuka-512.png",
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "any"
   },
   {
-   "src": "ikon-512.png",
+   "src": "pembuka-1024.png",
+   "sizes": "1024x1024",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "pembuka-mask-512.png",
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "maskable"
