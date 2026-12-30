@@ -56,12 +56,12 @@ body.tamat #tugas,body.tamat #msg,body.tamat #act{display:none!important}
 #pn .bmf p{margin:4px 0 8px}
 #pn .bmg{flex:1 1 230px;min-width:0;width:230px;max-width:430px;border-radius:10px;background:radial-gradient(circle at 50% 38%,#2b7f86,#0d3438 78%)}
 #pn .snk{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:34px}
-#pn .sn{position:relative;padding:4px;background:#0f3b3d18;border:2px solid #0f3b3d33;border-radius:10px;box-shadow:none;min-width:0}
-#pn .sn img{display:block;width:100%;max-width:74px;margin:0 auto;image-rendering:auto;pointer-events:none}
-#pn .sn i{position:absolute;left:50%;top:-28px;transform:translateX(-50%);font:800 12px/1.1 Nunito,sans-serif;background:#d02828;color:#fff;border-radius:7px;padding:5px 7px;white-space:nowrap;pointer-events:none;z-index:2}
-#pn .sn i:empty{display:none}
-#pn .sn.on{background:#ffd9a0;border-color:#d02828}
-#pn .sn.mr i{background:#5b646a}
+#pn .mrd{position:relative;padding:4px;background:#0f3b3d18;border:2px solid #0f3b3d33;border-radius:10px;box-shadow:none;min-width:0}
+#pn .mrd img{display:block;width:100%;max-width:74px;margin:0 auto;image-rendering:auto;pointer-events:none}
+#pn .mrd i{position:absolute;left:50%;top:-28px;transform:translateX(-50%);font:800 12px/1.1 Nunito,sans-serif;background:#d02828;color:#fff;border-radius:7px;padding:5px 7px;white-space:nowrap;pointer-events:none;z-index:2}
+#pn .mrd i:empty{display:none}
+#pn .mrd.on{background:#ffd9a0;border-color:#d02828}
+#pn .mrd.mr i{background:#5b646a}
 @media(orientation:portrait){#pn .snk{grid-template-columns:repeat(3,1fr);row-gap:36px}}
 .row:has(#bPasang){flex-wrap:wrap;justify-content:center}</style></head><body>
 <style>#buka{position:fixed;inset:0;z-index:99;background:#000;display:grid;place-items:center;transition:opacity .6s}#buka img{width:min(100vw,1100px);max-height:100vh;object-fit:contain}#buka.siap{opacity:0;pointer-events:none}</style>
@@ -1687,9 +1687,9 @@ const gmbK=k=>KJN[k]&&KJN[k][1]?gmbM(KJN[k][1],92):`<img alt="" src="${gmbAP||=f
  hasilB=()=>{const h=hkB;return `${kepB(h.k,h.ok?'Selesai!':'Hampir!')}<p style="margin-top:10px">${h.t}</p>${h.x?it(h.x[0],ITEM[h.x[0]][0]+' x'+h.x[1],'',''):''}${h.rm?`<p>Upah: <b>${duit(h.rm)}</b>.</p>`:''}<div class="ft">${B('tutup','Tutup','r')}</div>`},
  tangkapAs=()=>{const b=S.sl?1:0;S.sl=b?0:1;tamatB('as',1,b?'Pak Din: “Dapat pun yang sebelah lagi! Eh... dua-dua selipar kiri. Tak apa, Pak Din jalan pusing kiri je.”':'Pak Din: “Dapat selipar! Sebelah je? Yang sebelah lagi mesti dia simpan untuk esok. Ayam ni ada perancangan.”',b?22:12)},
  gagalAs=()=>{S.sl=0;tamatB('as',0,'Pak Din: “Tak apa. Biar dia pakai. Kaki dia pun kecil, kesian.”',4)},
- snP=()=>{const g=KX&&KX.k=='sn'?KX:{b:[],m:[],n:0,s:0,t:0};return `<h2>Kelas senyap</h2><p id="snS"></p><div class="snk">${MRD.map((_,i)=>`<button data-a="snT" data-x="${i}" class="sn" aria-label="Murid ${i+1}"><i></i><img alt="" src="${mukMr(i)}"></button>`).join('')}</div>`},
+ snP=()=>{const g=KX&&KX.k=='sn'?KX:{b:[],m:[],n:0,s:0,t:0};return `<h2>Kelas senyap</h2><p id="snS"></p><div class="snk">${MRD.map((_,i)=>`<button data-a="snT" data-x="${i}" class="mrd" aria-label="Murid ${i+1}"><i></i><img alt="" src="${mukMr(i)}"></button>`).join('')}</div>`},
  snT=x=>{const g=KX,i=int(x,0,5,0);if(!g||g.k!='sn')return;if(g.b[i]>0){g.b[i]=0;g.s++;bip(880,.05,'triangle',.05)}else{g.n++;bip(200,.12,'square',.04);g.m[i]='Saya diam!';g.b[i]=-.8}lukisSn()},
- lukisSn=()=>{const g=KX,e=document.getElementById('snS');if(!g||!e)return;e.innerHTML=`<b>${Math.max(0,Math.ceil(g.t))} saat</b> · Bising: ${'●'.repeat(Math.min(8,g.n))}${'○'.repeat(Math.max(0,8-g.n))}`;pn.querySelectorAll('.sn').forEach((b,i)=>{b.classList.toggle('on',g.b[i]>0);b.classList.toggle('mr',g.b[i]<0);const t=g.b[i]?g.m[i]:'';if(b.firstChild.textContent!=t)b.firstChild.textContent=t})},
+ lukisSn=()=>{const g=KX,e=document.getElementById('snS');if(!g||!e)return;e.innerHTML=`<b>${Math.max(0,Math.ceil(g.t))} saat</b> · Bising: ${'●'.repeat(Math.min(8,g.n))}${'○'.repeat(Math.max(0,8-g.n))}`;pn.querySelectorAll(".mrd").forEach((b,i)=>{b.classList.toggle('on',g.b[i]>0);b.classList.toggle('mr',g.b[i]<0);const t=g.b[i]?g.m[i]:'';if(b.firstChild.textContent!=t)b.firstChild.textContent=t})},
  cariCm=()=>{const g=KX,p=CMT[g.l[g.i]];g.i++;S.d=2;bip(620,.06,'square',.04);if(g.i<4)return cakap(p[3]);tamatB('cm',1,`${p[3]}</p><p>${'Awak balik beritahu Tok. Tok tunduk kecewa... dan cermin mata itu jatuh dari atas kepalanya. Tok Penghulu: “Ha! Pandai cucu cari!”'}`,20)},
  diJeti=()=>S.y/T>26.2&&Math.abs(S.x/T-JTP[0])<1.7,
  cangkuk=()=>{const g=KX;if(g.w>0||g.i<0||g.o)return;g.w=.55;g.g=.35;const d=Math.abs(g.x-S.x/T);if(d<.75){g.c++;g.o=.001;[1047,1319].forEach((f,i)=>bip(f,.1,'triangle',.06,i*.07));cakap(`Dapat ${['periuk','kuali','senduk'][g.i]}!`)}else{bip(210,.1,'sine',.06);cakap(g.x<S.x/T?'Terlalu awal!':'Terlepas!')}},
