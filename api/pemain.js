@@ -30,7 +30,7 @@ module.exports = async (req, res) => {
     let q = req.body; try { if (typeof q == 'string') { if (q.length > 600) throw 0; q = JSON.parse(q) } if (!q || !/^[0-9a-f]{32}$/.test(q.i)) throw 0 } catch (e) { return res.status(400).json({ ralat: 'DATA' }) }
     try {
       if (q.x) { await redis('/pipeline', [['HDEL', PEMAIN, q.i], ['HDEL', MULA, q.i]]); return res.status(200).json({ ok: 1 }) }
-      const t = Date.now(), isi = { n: nama(q.n), h: int(q.h, 99999), d: int(q.d, 1e9), s: int(q.s, 2), l: int(q.l, 1), m: int(q.m, 1e7), p: ['web', 'app', 'itch'].includes(q.p) ? q.p : 'web', b: q.b == 'en' ? 'en' : 'ms', t };
+      const t = Date.now(), isi = { n: nama(q.n), h: int(q.h, 99999), d: int(q.d, 1e9), s: int(q.s, 2), l: int(q.l, 1), ...(q.o == null ? {} : { o: int(q.o, 100) }), m: int(q.m, 1e7), p: ['web', 'app', 'itch'].includes(q.p) ? q.p : 'web', b: q.b == 'en' ? 'en' : 'ms', t };
       /* the address is only used, scrambled, to count requests for ten minutes */
       const ip = sha((req.headers['x-forwarded-for'] || '').split(',')[0].trim() + kunci()).toString('hex').slice(0, 20);
       const r = await redis('', ['EVAL', SKRIP, '3', PEMAIN, MULA, 'kampung:had:' + ip, q.i, JSON.stringify(isi), String(t), String(MAKS)]);
